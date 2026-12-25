@@ -20,6 +20,12 @@ jobs:
         shell: pwsh
         run: Expand-Archive -Path project.zip -DestinationPath app -Force
 
+      - name: Test the pairing key rules
+        # A mistake here hands the shop's printer key to any page that can reach
+        # the loopback port, so the build stops if these fail.
+        working-directory: app
+        run: node --test test/pairing.test.js
+
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
